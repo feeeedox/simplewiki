@@ -46,3 +46,5 @@ Thumbs.db
 
 vite.config.*.timestamp*
 notes.txt
+
+concepts/

@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue'
 import type { Component } from 'vue'
@@ -121,20 +120,36 @@ watch(
   () => [props.path, props.title],
   () => updateHistory()
 )
+
+const languages = ["DE", "EN", "RU"]
+import {
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectItemIndicator,
+  SelectItemText,
+  SelectLabel,
+  SelectPortal,
+  SelectRoot,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+  SelectViewport,
+} from 'reka-ui'
+import { ref } from 'vue'
+
+const fruit = ref()
+const options = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
+const vegetables = ['Aubergine', 'Broccoli', 'Carrot', 'Courgette', 'Leek']
 </script>
 
 <template>
   <nav :class="styles.trace" aria-label="Page history">
     <div :class="styles.container">
-      <template
-        v-for="item in previousPages"
-        :key="item.path"
-      >
-        <component
-          :is="linkComponent"
-          v-bind="getLinkProps(item.path)"
-          :class="styles.link"
-        >
+      <template v-for="item in previousPages" :key="item.path">
+        <component :is="linkComponent" v-bind="getLinkProps(item.path)" :class="styles.link">
           {{ item.name }}
         </component>
 
@@ -143,12 +158,31 @@ watch(
         </span>
       </template>
 
-      <span
-        :class="styles.active"
-        aria-current="page"
-      >
+      <span :class="styles.active" aria-current="page">
         {{ activePage || title || formatSlug(path) }}
       </span>
+
+      <div :class="styles.actions">
+        <div :class="styles.project">
+          <p>Project:</p>
+          <div>
+            <select id="standard-select" :class="styles.select">
+              <option value="Option 1">simpleWiki Core</option>
+              <option value="Option 2">other project</option>
+              <option value="Option 3">another project</option>
+            </select>
+          </div>
+        </div>
+
+        <div :class="styles.languages">
+          <div v-for="(language, index) in languages" :key="language" :class="styles.language">
+            <div v-if="index > 0" :class="styles.divider" />
+            <p>{{ language }}</p>
+          </div>
+        </div>
+      </div>
+
+
     </div>
   </nav>
 </template>

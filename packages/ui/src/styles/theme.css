@@ -45,7 +45,7 @@
 }
 
 .dark {
-  --primary: rgb(28, 65, 141);
+  --primary: #6db1ff;
   --page-bg: #101418;
   --content-bg: #1a1f26;
   --sidebar-bg: #14191f;

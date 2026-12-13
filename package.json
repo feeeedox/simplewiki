@@ -9,9 +9,13 @@
   ],
   "scripts": {
     "graph": "nx graph",
+    "dev": "nx run-many -t dev -p @simplewiki/dynamic @simplewiki/api",
     "ui:exports": "node packages/ui/scripts/generate-exports.mjs",
     "dev:static": "nx run @simplewiki/static:dev",
     "dev:dynamic": "nx run @simplewiki/dynamic:dev",
+    "dev:api": "nx run @simplewiki/api:dev",
+    "test:api": "nx run @simplewiki/api:test",
+    "build:api": "nx run @simplewiki/api:build",
     "build:static": "nx run @simplewiki/static:generate"
   },
   "dependencies": {

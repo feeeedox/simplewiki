@@ -19,7 +19,10 @@ import styles from './LoginView.module.scss';
         <Input type="password" id="password" name="password" placeholder="************" />
       </div>
 
-      <a>Forgot password?</a>
+      <div :class="styles.link_actions">
+        <a>Forgot password?</a>
+        <a>Create an account</a>
+      </div>
 
       <div :class="styles.form_actions">
         <button>Login</button>

@@ -48,3 +48,10 @@ vite.config.*.timestamp*
 notes.txt
 
 concepts/
+
+
+# Kotlin / Gradle / Quarkus
+apps/api/.gradle/
+apps/api/.kotlin/
+apps/api/build/
+apps/api/.idea/

@@ -37,7 +37,6 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
-    
   }
 }
 
@@ -57,4 +56,9 @@
   flex-direction: row;
   align-items: end;
   justify-content: end;
+}
+
+.link_actions {
+  display: flex;
+  justify-content: space-between;
 }
